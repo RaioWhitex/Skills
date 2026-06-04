@@ -1,0 +1,155 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --blue: #3B6EF8;
+  --bg: #4072F5;
+  --card-bg: #ffffff;
+  --track: #E5E9F2;
+  --text: #1a1f36;
+  --label: #6b7385;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ── Card ── */
+.card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 36px 40px;
+  width: 440px;
+  box-shadow: 0 24px 60px rgba(30, 50, 120, 0.2);
+  opacity: 0;
+  transform: translateY(24px);
+  animation: cardIn 0.5s ease forwards;
+}
+
+@keyframes cardIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Título ── */
+h2 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--label);
+  margin-bottom: 28px;
+}
+
+/* ── Linha de skill ── */
+.skill {
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translateX(-10px);
+  animation: slideIn 0.4s ease forwards;
+}
+
+.skill:last-child { margin-bottom: 0; }
+
+.skill:nth-child(2) { animation-delay: 0.2s; }
+.skill:nth-child(3) { animation-delay: 0.35s; }
+.skill:nth-child(4) { animation-delay: 0.5s; }
+.skill:nth-child(5) { animation-delay: 0.65s; }
+
+@keyframes slideIn {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Cabeçalho da skill: nome à esquerda ── */
+.skill-header {
+  margin-bottom: 10px;
+}
+
+.skill-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ── Trilha ── */
+.track {
+  position: relative;
+  height: 7px;
+  background: var(--track);
+  border-radius: 99px;
+}
+
+/* ── Barra ── */
+.bar {
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--blue);
+  width: 0%;
+  transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Larguras alvo ao adicionar .loaded */
+.bar--90.loaded { width: 90%; }
+.bar--70.loaded { width: 70%; }
+.bar--50.loaded { width: 50%; }
+.bar--30.loaded { width: 30%; }
+
+/* ── Shimmer ── */
+.bar::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -60%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+  animation: shimmer 1.2s ease 0.1s 2;
+  border-radius: 99px;
+}
+
+@keyframes shimmer {
+  0%   { left: -60%; }
+  100% { left: 110%; }
+}
+
+/* ── Bubble: fica no fim da barra ── */
+.bubble {
+  position: absolute;
+  top: -30px;
+  right: -1px;          /* alinha com a ponta direita da barra */
+  transform: translateX(50%);
+  background: var(--blue);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 0.3s ease 0.9s;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Setinha da bubble */
+.bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 5px 4px 0;
+  border-style: solid;
+  border-color: var(--blue) transparent transparent;
+}
+
+/* Aparece somente quando a barra está carregada */
+.bar.loaded .bubble {
+  opacity: 1;
+}

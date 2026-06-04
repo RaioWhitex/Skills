@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skills</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="card">
+    <h2>Habilidades</h2>
+
+    <div class="skill">
+      <div class="skill-header">
+        <span class="skill-name">HTML</span>
+      </div>
+      <div class="track">
+        <div class="bar bar--90">
+          <div class="bubble">90%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill">
+      <div class="skill-header">
+        <span class="skill-name">CSS</span>
+      </div>
+      <div class="track">
+        <div class="bar bar--70">
+          <div class="bubble">70%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill">
+      <div class="skill-header">
+        <span class="skill-name">JavaScript</span>
+      </div>
+      <div class="track">
+        <div class="bar bar--50">
+          <div class="bubble">50%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill">
+      <div class="skill-header">
+        <span class="skill-name">NodeJS</span>
+      </div>
+      <div class="track">
+        <div class="bar bar--30">
+          <div class="bubble">30%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.querySelectorAll('.bar').forEach(bar => {
+          bar.classList.add('loaded');
+        });
+      }, 300);
+    });
+  </script>
+</body>
+</html>
